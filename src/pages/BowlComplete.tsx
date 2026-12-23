@@ -16,7 +16,8 @@ import {
   toggleItem,
 } from "@/features/bowl/bowl";
 import { getBowlTip } from "@/features/bowl/recommend";
-import { saveCard } from "@/features/share/share";
+import { SaveImageDialog } from "@/features/share/SaveImageDialog";
+import { useCardImage } from "@/features/share/useCardImage";
 import { usePlan } from "@/state/plan-context";
 import type { UserProfile } from "@/types/nutrition";
 import { createPlan } from "@/utils/plan";
@@ -25,12 +26,23 @@ export default function BowlComplete({ profile }: { readonly profile: UserProfil
   const navigate = useNavigate();
   const { bowl, setBowl } = usePlan();
 
+  const total = sumBowl(bowl);
+  const badge = `${GOAL_PROFILES[profile.goal].label} 맞춤 포케`;
+  const cardImage = useCardImage({
+    badge,
+    caloriesLabel: "이 포케의 칼로리",
+    macros: total,
+    menuLabel: "내가 만든 포케",
+    menuName: bowlName(bowl),
+    ingredients: BOWL_SECTIONS.flatMap(({ key }) => bowlItems(bowl, key)).map(
+      ({ name }) => name
+    ),
+  });
+
   if (!isBowlReady(bowl)) return <Navigate to="/result" replace />;
 
   const { meal } = createPlan(profile);
-  const total = sumBowl(bowl);
   const { title, description, add } = getBowlTip(bowl, meal);
-  const badge = `${GOAL_PROFILES[profile.goal].label} 맞춤 포케`;
   const ingredients = BOWL_SECTIONS.map(({ key, shortTitle }) => ({
     key,
     shortTitle,
@@ -104,18 +116,7 @@ export default function BowlComplete({ profile }: { readonly profile: UserProfil
       <BottomBar sticky={false}>
         <Button
           size="cta"
-          onClick={() =>
-            void saveCard({
-              badge,
-              caloriesLabel: "이 포케의 칼로리",
-              macros: total,
-              menuLabel: "내가 만든 포케",
-              menuName: bowlName(bowl),
-              ingredients: BOWL_SECTIONS.flatMap(({ key }) => bowlItems(bowl, key)).map(
-                ({ name }) => name
-              ),
-            })
-          }
+          onClick={() => void cardImage.save()}
         >
           이미지로 저장하기
         </Button>
@@ -123,6 +124,7 @@ export default function BowlComplete({ profile }: { readonly profile: UserProfil
           재료 다시 고르기
         </Button>
       </BottomBar>
+      <SaveImageDialog file={cardImage.preview} onClose={cardImage.closePreview} />
     </Screen>
   );
 }
