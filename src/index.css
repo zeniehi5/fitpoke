@@ -28,8 +28,6 @@ body,
   --backdrop: #d0d1ca;
   --track: #ecebe6;
   --fat: #c2c2bb;
-  --placeholder: #d6d6d1;
-  --placeholder-foreground: #6b6b66;
   --kakao: #fee500;
   --kakao-foreground: #191919;
 
@@ -78,8 +76,6 @@ body,
   --color-backdrop: var(--backdrop);
   --color-track: var(--track);
   --color-fat: var(--fat);
-  --color-placeholder: var(--placeholder);
-  --color-placeholder-foreground: var(--placeholder-foreground);
   --color-kakao: var(--kakao);
   --color-kakao-foreground: var(--kakao-foreground);
   --radius-sm: calc(var(--radius) - 4px);
