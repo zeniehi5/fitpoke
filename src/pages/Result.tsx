@@ -22,7 +22,9 @@ import {
   sumBowl,
 } from "@/features/bowl/bowl";
 import { fitLabel, recommendBowl } from "@/features/bowl/recommend";
-import { saveCard, shareCard, shareLink } from "@/features/share/share";
+import { SaveImageDialog } from "@/features/share/SaveImageDialog";
+import { shareLink } from "@/features/share/share";
+import { useCardImage } from "@/features/share/useCardImage";
 import { cn } from "@/lib/utils";
 import { usePlan } from "@/state/plan-context";
 import type { UserProfile } from "@/types/nutrition";
@@ -44,14 +46,14 @@ export default function Result({ profile }: { readonly profile: UserProfile }) {
   const ingredients = BOWL_SECTIONS.flatMap(({ key }) =>
     bowlItems(recommended, key)
   ).map(({ name }) => name);
-  const card = {
+  const cardImage = useCardImage({
     badge: `${goal.label} 맞춤 영양 설계`,
     caloriesLabel: "한 끼 권장 칼로리",
     macros: meal,
     menuLabel: "추천 메뉴",
     menuName: bowlName(recommended),
     ingredients,
-  };
+  });
 
   return (
     <Screen>
@@ -207,10 +209,10 @@ export default function Result({ profile }: { readonly profile: UserProfile }) {
             인스타 스토리에 공유하고 친구 목표도 계산해보세요
           </p>
           <div className="flex gap-2 pt-1">
-            <PillButton tone="white" onClick={() => void saveCard(card)}>
+            <PillButton tone="white" onClick={() => void cardImage.save()}>
               이미지 저장
             </PillButton>
-            <PillButton tone="ink" onClick={() => void shareCard(card)}>
+            <PillButton tone="ink" onClick={() => void cardImage.share()}>
               스토리 공유
             </PillButton>
           </div>
@@ -244,6 +246,7 @@ export default function Result({ profile }: { readonly profile: UserProfile }) {
           않아요.
         </p>
       </div>
+      <SaveImageDialog file={cardImage.preview} onClose={cardImage.closePreview} />
     </Screen>
   );
 }
