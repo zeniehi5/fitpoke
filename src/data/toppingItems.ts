@@ -2,6 +2,22 @@ import type { MainTopping } from "./toppingTypes";
 
 export const toppingItems: MainTopping[] = [
   {
+    id: "topping-mushroom",
+    name: "버섯",
+    type: "main",
+    category: "vegetable",
+    calories: 22,
+    protein: 3,
+    carbs: 3,
+    fat: 0.3,
+    fiber: 1,
+    sodium: 5,
+    price: 800,
+    isVegan: true,
+    isGlutenFree: true,
+    image: "/icons/icon_mushroom.png",
+  },
+  {
     id: "topping-chickpeas",
     name: "병아리콩",
     type: "main",

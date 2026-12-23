@@ -1,39 +1,9 @@
+import { GOAL_PROFILES, MEALS_PER_DAY } from "@/config/nutrition";
 import type { NutritionGoals } from "@/types/nutrition";
 
 export type Gender = "male" | "female";
 export type ActivityLevel = "sedentary" | "light" | "moderate" | "active" | "very-active";
 export type Goal = "lean-massup" | "bulkup" | "fat-loss";
-
-/** 하루 식사 횟수 기준 (한 끼 권장량 = 하루 목표 / MEALS_PER_DAY) */
-export const MEALS_PER_DAY = 2.5;
-
-/**
- * 목표별 칼로리 보정 계수와 탄단지 에너지 비율
- */
-export const GOAL_PROFILES: Record<
-  Goal,
-  {
-    label: string;
-    calorieFactor: number;
-    macros: { protein: number; carbs: number; fat: number };
-  }
-> = {
-  "fat-loss": {
-    label: "다이어트",
-    calorieFactor: 0.8, // 유지 칼로리 -20%
-    macros: { protein: 0.4, carbs: 0.3, fat: 0.3 },
-  },
-  "lean-massup": {
-    label: "린 메스업",
-    calorieFactor: 1.1, // 유지 칼로리 +10%
-    macros: { protein: 0.3, carbs: 0.45, fat: 0.25 },
-  },
-  bulkup: {
-    label: "벌크업",
-    calorieFactor: 1.2, // 유지 칼로리 +20%
-    macros: { protein: 0.25, carbs: 0.5, fat: 0.25 },
-  },
-};
 
 /**
  * BMI = weight / (height in meter)^2

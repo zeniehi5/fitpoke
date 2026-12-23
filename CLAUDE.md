@@ -36,23 +36,25 @@ yarn preview
 - **Forms**: React Hook Form with Zod validation
 
 ### Project Structure
-- `/src/pages/` - Page components (Home, InputForm, RecommendResult)
+- `/src/pages/` - Landing, GoalStep, BodyStep, ActivityStep, Calculating, Result, BowlBuilder, BowlComplete
+- `/src/components/app/` - App-specific components (screen frame, choice cards, pills, macro gauges)
 - `/src/components/ui/` - Shadcn UI components
-- `/src/features/recommend/` - Menu recommendation logic
-- `/src/utils/` - Utility functions (BMI/BMR calculations)
-- `/src/data/` - Data models and menu items
+- `/src/config/nutrition.ts` - Provisional meals per day, calorie factors and macro ratios (to be confirmed with the store owner)
+- `/src/config/store.ts` - Store info and links; `null` links render as disabled
+- `/src/features/bowl/` - Bowl model, recommendation and ingredient tips
+- `/src/features/share/` - Result card image and sharing
+- `/src/state/` - In-memory user input and bowl selection
+- `/src/utils/` - BMI/BMR/calorie calculations and `createPlan`
+- `/src/data/` - Ingredients (provisional nutrition values)
 - `@/` - Path alias for `/src/` directory
 
 ### Key Features
-1. **Nutrition Calculator** (`src/utils/calculator.ts`): Calculates BMI, BMR, and recommended daily calorie intake
-2. **Menu Recommendation Engine** (`src/features/recommend/recommendMenu.ts`): Optimizes menu combinations based on:
-   - Target calories (50% weight)
-   - Protein content (30% weight)
-   - Nutritional balance (20% weight)
-3. **Routing**: Three main routes - Home (`/`), Input Form (`/form`), Results (`/result`)
+1. **Flow**: `/` → `/start/goal` → `/start/body` → `/start/activity` → `/calculating` → `/result` → (`/build`) → `/bowl`
+2. **Recommendation** (`src/features/bowl/recommend.ts`): finds the ingredient combination with the smallest relative gap to the per-meal calories and macros
+3. **Privacy**: the UI tells users body info is not stored, so input lives in memory only and a refresh restarts the flow. Do not write it to browser storage.
 
 ### Configuration Notes
 - Uses Vite's path aliasing with `@/` pointing to `src/`
-- TailwindCSS configured with CSS variables and Neutral base color
+- TailwindCSS configured with CSS variables; brand colors are tokens in `src/index.css`
 - Shadcn components use New York style with Lucide icons
 - No test framework currently configured
