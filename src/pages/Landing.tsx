@@ -24,18 +24,20 @@ const SAMPLE_MEAL = createPlan(SAMPLE).meal;
 export default function Landing() {
   return (
     <Screen>
+      {/* 사진이 남는 높이만 차지해서, 주소창이 있는 브라우저에서도 카드가 버튼에 가리지 않는다. */}
       <img
         src={heroImage}
         alt="여러 가지 재료를 담은 피트포케 볼"
-        className="h-[clamp(200px,39dvh,330px)] w-full object-cover"
+        className="max-h-[330px] min-h-[100px] w-full flex-[1_1_0] object-cover"
       />
-      <div className="flex flex-col gap-4 px-5 pt-7 pb-6">
+      <div className="flex shrink-0 flex-col gap-4 px-5 pt-7 pb-6">
+        {/* 로고 파일의 왼쪽 투명 여백만큼 당겨 제목과 왼쪽 선을 맞춘다. */}
         <img
           src={logo}
           alt="피트포케"
           width={126}
           height={50}
-          className="h-[50px] w-[126px] object-contain"
+          className="-ml-5 h-[50px] w-[126px] object-contain"
         />
         <h1 className="text-3xl leading-[1.3] font-bold">
           내 목표에 맞춘
