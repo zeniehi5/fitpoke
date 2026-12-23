@@ -217,13 +217,14 @@ export default function Result({ profile }: { readonly profile: UserProfile }) {
         </Panel>
 
         <Panel className="gap-3">
-          <iframe
-            src={STORE.mapEmbedUrl}
-            title={`${STORE.name} 지도`}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="h-[200px] w-full rounded-xl border-0 bg-track"
-          />
+          {STORE.photo && (
+            <img
+              src={STORE.photo}
+              alt={`${STORE.name} 매장`}
+              loading="lazy"
+              className="aspect-[3/2] w-full rounded-xl object-cover"
+            />
+          )}
           <h2 className="font-bold">{STORE.name}</h2>
           <p className="text-[13px] leading-[1.6] text-muted-foreground">
             {STORE.address}
@@ -232,6 +233,7 @@ export default function Result({ profile }: { readonly profile: UserProfile }) {
           </p>
           <div className="flex flex-wrap gap-2">
             <PillLink href={STORE.links.naverMap}>네이버 지도</PillLink>
+            <PillLink href={STORE.links.googleMap}>구글 지도</PillLink>
             <PillLink href={STORE.links.delivery}>배달 주문</PillLink>
             <PillLink href={STORE.links.instagram}>인스타그램</PillLink>
           </div>
