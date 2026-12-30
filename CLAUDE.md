@@ -36,25 +36,25 @@ yarn preview
 - **Forms**: React Hook Form with Zod validation
 
 ### Project Structure
-- `/src/pages/` - Landing, GoalStep, BodyStep, ActivityStep, Calculating, Result, BowlBuilder, BowlComplete
-- `/src/components/app/` - App-specific components (screen frame, choice cards, pills, macro gauges)
+- `/src/pages/` - Landing, GoalStep, BodyStep, ActivityStep, Calculating, Result, StoreInfo, BowlBuilder, BowlComplete, CardPage
+- `/src/components/app/` - App-specific components (screen frame, choice cards, pills, poke photo, store panel)
 - `/src/components/ui/` - Shadcn UI components
-- `/src/config/nutrition.ts` - Provisional meals per day, calorie factors and macro ratios (to be confirmed with the store owner)
+- `/src/config/nutrition.ts` - Provisional nutrition rules: meals per day, BMI bands with calorie factors, protein per kg, fat ratio (to be confirmed with the store owner)
 - `/src/config/store.ts` - Store info and links; `null` links render as disabled
-- `/src/features/bowl/` - Bowl model, recommendation and ingredient tips
-- `/src/features/share/` - Result card image and sharing
+- `/src/features/bowl/` - Bowl model following the kiosk order steps, and a recommended bowl per goal
+- `/src/features/share/` - Poke card image (composition only, no body info or calorie goals), saving and link sharing
 - `/src/state/` - In-memory user input and bowl selection
-- `/src/utils/` - BMI/BMR/calorie calculations and `createPlan`
-- `/src/data/` - Ingredients (provisional nutrition values)
+- `/src/utils/` - BMI/BMR/calorie and per-meal macro calculations and `createPlan`
+- `/src/data/` - `menu.ts` is the real store menu in kiosk order. `pokePhotos.ts` maps pokes to photos. The other files hold the old provisional nutrition values and are unused
 - `@/` - Path alias for `/src/` directory
 
 ### Key Features
-1. **Flow**: `/` → `/start/goal` → `/start/body` → `/start/activity` → `/calculating` → `/result` → (`/build`) → `/bowl`
-2. **Recommendation** (`src/features/bowl/recommend.ts`): finds the ingredient combination with the smallest relative gap to the per-meal calories and macros
+1. **Flow**: `/` → `/start/goal` → `/start/body` → `/start/activity` → `/calculating` → `/result` → `/build` → `/bowl` (order slip) → `/card`. `/store` is linked from `/result`
+2. **Recommendation** (`src/features/bowl/recommend.ts`): one fixed, provisional bowl per goal. Per-ingredient nutrition is not available yet, so the UI must not show calories or macros for a bowl
 3. **Privacy**: the UI tells users body info is not stored, so input lives in memory only and a refresh restarts the flow. Do not write it to browser storage.
 
 ### Configuration Notes
 - Uses Vite's path aliasing with `@/` pointing to `src/`
-- TailwindCSS configured with CSS variables; brand colors are tokens in `src/index.css`
+- TailwindCSS configured with CSS variables; brand colors from the BI guidelines are tokens in `src/index.css`. The font is Pretendard
 - Shadcn components use New York style with Lucide icons
 - No test framework currently configured

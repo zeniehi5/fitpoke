@@ -6,9 +6,11 @@ import BodyStep from "@/pages/BodyStep";
 import BowlBuilder from "@/pages/BowlBuilder";
 import BowlComplete from "@/pages/BowlComplete";
 import Calculating from "@/pages/Calculating";
+import CardPage from "@/pages/CardPage";
 import GoalStep from "@/pages/GoalStep";
 import Landing from "@/pages/Landing";
 import Result from "@/pages/Result";
+import StoreInfo from "@/pages/StoreInfo";
 import { toProfile, usePlan } from "@/state/plan-context";
 import { PlanProvider } from "@/state/PlanProvider";
 import type { UserProfile } from "@/types/nutrition";
@@ -44,8 +46,10 @@ export default function App() {
           <Route path="/start/activity" element={<ActivityStep />} />
           <Route path="/calculating" element={<WithProfile page={Calculating} />} />
           <Route path="/result" element={<WithProfile page={Result} />} />
+          <Route path="/store" element={<WithProfile page={StoreInfo} />} />
           <Route path="/build" element={<WithProfile page={BowlBuilder} />} />
           <Route path="/bowl" element={<WithProfile page={BowlComplete} />} />
+          <Route path="/card" element={<WithProfile page={CardPage} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

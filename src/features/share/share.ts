@@ -1,6 +1,5 @@
 import { toast } from "sonner";
 import { IS_ANDROID, IS_IN_APP, IS_IOS } from "./device";
-import { renderResultCard, type ResultCard } from "./resultCard";
 
 const SHARE_TEXT = "내 목표에 맞춘 포케 한 그릇, 피트포케에서 계산해보세요";
 
@@ -31,15 +30,6 @@ export async function shareFile(file: File): Promise<boolean> {
   }
 }
 
-async function render(card: ResultCard): Promise<File | null> {
-  try {
-    return await renderResultCard(card);
-  } catch {
-    toast("이미지를 만들지 못했어요. 다시 시도해주세요");
-    return null;
-  }
-}
-
 /** 내려받는다. 내려받기가 어려운 환경이면 직접 저장할 파일을 돌려준다. */
 function downloadOrReturn(file: File): File | null {
   if (IS_IOS || IS_IN_APP) return file;
@@ -56,16 +46,8 @@ function downloadOrReturn(file: File): File | null {
  * 웹에서는 사진 앱에 바로 저장할 수 없다. 아이폰은 공유 창의 "이미지 저장"으로,
  * 그 외에는 내려받기로 저장한다. 둘 다 안 되면 직접 저장할 파일을 돌려준다.
  */
-export async function saveCard(card: ResultCard): Promise<File | null> {
-  const file = await render(card);
-  if (!file) return null;
+export async function saveFile(file: File): Promise<File | null> {
   if (IS_IOS && (await shareFile(file))) return null;
-  return downloadOrReturn(file);
-}
-
-export async function shareCard(card: ResultCard): Promise<File | null> {
-  const file = await render(card);
-  if (!file || (await shareFile(file))) return null;
   return downloadOrReturn(file);
 }
 

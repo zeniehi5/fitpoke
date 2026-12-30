@@ -52,15 +52,17 @@ interface BottomBarProps {
   readonly children: ReactNode;
   /** false 면 화면에 고정하지 않고 내용 끝에 둔다. */
   readonly sticky?: boolean;
+  readonly className?: string;
 }
 
 /** 화면 아래 버튼 영역 */
-export function BottomBar({ children, sticky = true }: BottomBarProps) {
+export function BottomBar({ children, sticky = true, className }: BottomBarProps) {
   return (
     <div
       className={cn(
         "mt-auto flex flex-col items-center gap-2.5 bg-canvas px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]",
-        sticky && "sticky bottom-0 z-10"
+        sticky && "sticky bottom-0 z-10",
+        className
       )}
     >
       {children}

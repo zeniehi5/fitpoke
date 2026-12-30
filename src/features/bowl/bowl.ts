@@ -1,78 +1,114 @@
-import { baseToppings } from "@/data/baseToppings";
-import { mainToppings } from "@/data/mainToppings";
-import { sauceToppings } from "@/data/sauceToppings";
-import { toppingItems } from "@/data/toppingItems";
-import type { Topping } from "@/data/toppingTypes";
+import {
+  BASES,
+  EXTRA_MAINS,
+  EXTRA_TOPPINGS,
+  POKES,
+  SAUCES,
+  TOPPINGS,
+  type MenuItem,
+} from "@/data/menu";
 
-export type BowlSection = "base" | "main" | "topping" | "sauce";
+export type BowlStep =
+  | "poke"
+  | "base"
+  | "sauce"
+  | "removed"
+  | "extraMain"
+  | "extraBase"
+  | "extraSauce"
+  | "extraTopping";
 
-/** 섹션별로 고른 재료 id */
-export type Bowl = Readonly<Record<BowlSection, readonly string[]>>;
+/** 단계별로 고른 항목 id. removed 는 기본 토핑 중 뺀 것이다. */
+export type Bowl = Readonly<Record<BowlStep, readonly string[]>>;
 
-export interface Macros {
-  readonly calories: number;
-  readonly carbs: number;
-  readonly protein: number;
-  readonly fat: number;
-}
-
-interface SectionInfo {
-  readonly key: BowlSection;
+interface StepInfo {
+  readonly key: BowlStep;
   readonly title: string;
-  readonly shortTitle: string;
   readonly hint: string;
-  readonly items: readonly Topping[];
+  /** 하나만 고르는 단계 */
+  readonly single: boolean;
+  readonly items: readonly MenuItem[];
 }
 
-export const BOWL_SECTIONS: readonly SectionInfo[] = [
-  { key: "base", title: "베이스", shortTitle: "베이스", hint: "1개 필수", items: baseToppings },
-  { key: "main", title: "메인 단백질", shortTitle: "메인", hint: "1개 이상", items: mainToppings },
-  { key: "topping", title: "토핑", shortTitle: "토핑", hint: "자유 선택", items: toppingItems },
-  { key: "sauce", title: "소스", shortTitle: "소스", hint: "1개 추천", items: sauceToppings },
+/** 키오스크에서 고르는 순서 */
+export const REQUIRED_STEPS: readonly StepInfo[] = [
+  { key: "poke", title: "포케", hint: "1개", single: true, items: POKES },
+  { key: "base", title: "베이스", hint: "1개", single: true, items: BASES },
+  { key: "sauce", title: "소스", hint: "1개 이상", single: false, items: SAUCES },
 ];
 
-export const EMPTY_BOWL: Bowl = { base: [], main: [], topping: [], sauce: [] };
+export const TOPPING_STEP: StepInfo = {
+  key: "removed",
+  title: "토핑",
+  hint: "다 들어 있어요. 빼고 싶은 것만 누르세요",
+  single: false,
+  items: TOPPINGS,
+};
 
-const ZERO: Macros = { calories: 0, carbs: 0, protein: 0, fat: 0 };
+export const EXTRA_STEPS: readonly StepInfo[] = [
+  { key: "extraMain", title: "메인 추가", hint: "", single: false, items: EXTRA_MAINS },
+  { key: "extraBase", title: "베이스 추가", hint: "", single: false, items: BASES },
+  { key: "extraSauce", title: "소스 추가", hint: "1개", single: true, items: SAUCES },
+  { key: "extraTopping", title: "토핑 추가", hint: "", single: false, items: EXTRA_TOPPINGS },
+];
 
-export function addMacros(a: Macros, b: Macros): Macros {
-  return {
-    calories: a.calories + b.calories,
-    carbs: a.carbs + b.carbs,
-    protein: a.protein + b.protein,
-    fat: a.fat + b.fat,
-  };
-}
+export const EMPTY_BOWL: Bowl = {
+  poke: [],
+  base: [],
+  sauce: [],
+  removed: [],
+  extraMain: [],
+  extraBase: [],
+  extraSauce: [],
+  extraTopping: [],
+};
 
-/** 데이터에 적힌 순서대로 고른 재료를 돌려준다. */
-export function bowlItems(bowl: Bowl, section: BowlSection): readonly Topping[] {
-  const info = BOWL_SECTIONS.find(({ key }) => key === section);
-  return info?.items.filter(({ id }) => bowl[section].includes(id)) ?? [];
-}
-
-export function sumBowl(bowl: Bowl): Macros {
-  return BOWL_SECTIONS.flatMap(({ key }) => bowlItems(bowl, key)).reduce<Macros>(
-    addMacros,
-    ZERO
-  );
-}
-
-/** 베이스는 하나만, 나머지는 여러 개 고를 수 있다. */
-export function toggleItem(bowl: Bowl, section: BowlSection, id: string): Bowl {
-  const current = bowl[section];
+export function toggleItem(bowl: Bowl, { key, single }: StepInfo, id: string): Bowl {
+  const current = bowl[key];
   if (current.includes(id)) {
-    return { ...bowl, [section]: current.filter((item) => item !== id) };
+    return { ...bowl, [key]: current.filter((item) => item !== id) };
   }
-  return { ...bowl, [section]: section === "base" ? [id] : [...current, id] };
+  return { ...bowl, [key]: single ? [id] : [...current, id] };
 }
 
-export function isBowlReady(bowl: Bowl): boolean {
-  return bowl.base.length === 1 && bowl.main.length > 0;
+/** 아직 고르지 않은 첫 필수 단계. 다 골랐으면 undefined. */
+export const missingStep = (bowl: Bowl): StepInfo | undefined =>
+  REQUIRED_STEPS.find(({ key }) => bowl[key].length === 0);
+
+const namesOf = (bowl: Bowl, { key, items }: StepInfo): readonly string[] =>
+  items.filter(({ id }) => bowl[key].includes(id)).map(({ name }) => name);
+
+export const countExtras = (bowl: Bowl): number =>
+  EXTRA_STEPS.reduce((count, { key }) => count + bowl[key].length, 0);
+
+export interface OrderLine {
+  readonly title: string;
+  readonly value: string;
+}
+
+/** 포케 이름을 뺀 구성. 키오스크 순서대로 적고, 추가는 고른 것만 적는다. */
+export function compositionLines(bowl: Bowl): readonly OrderLine[] {
+  const line = (step: StepInfo): OrderLine => ({
+    title: step.title,
+    value: namesOf(bowl, step).join(", "),
+  });
+  const removed = namesOf(bowl, TOPPING_STEP);
+
+  return [
+    ...REQUIRED_STEPS.slice(1).map(line),
+    removed.length > 0
+      ? { title: "토핑 빼기", value: removed.join(", ") }
+      : { title: "토핑", value: `기본 ${TOPPINGS.length}가지 모두` },
+    ...EXTRA_STEPS.map(line).filter(({ value }) => value),
+  ];
 }
 
 export function bowlName(bowl: Bowl): string {
-  return [...bowlItems(bowl, "main"), ...bowlItems(bowl, "base")]
-    .map(({ name }) => name)
-    .concat("포케")
-    .join(" ");
+  return `${namesOf(bowl, REQUIRED_STEPS[0]).join("")} 포케`;
 }
+
+/** 베이스와 소스를 한 줄로 */
+export const bowlSummary = (bowl: Bowl): string =>
+  REQUIRED_STEPS.slice(1)
+    .flatMap((step) => namesOf(bowl, step))
+    .join(" · ");

@@ -65,7 +65,7 @@ export function ChoiceGroup<T extends string>({
               aria-hidden
               className={cn(
                 "size-[22px] shrink-0 rounded-full border-2",
-                selected ? "border-ink bg-ink" : "border-fat bg-card"
+                selected ? "border-ink bg-ink" : "border-control bg-card"
               )}
             />
           </label>

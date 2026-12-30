@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/noto-sans-kr";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 html,
 body,
@@ -18,16 +18,19 @@ body,
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* 피트포케 브랜드 색 (Figma Flow v2) */
-  --ink: #1f232b;
+  /* 피트포케 브랜드 색 (BI 가이드 8. 컬러) */
+  --ink: #0f1822;
   --ink-muted: #b8bcc4;
-  --ink-track: #3a3f49;
-  --lime: #d7df4e;
-  --lime-soft: #f4f7d2;
+  --ink-track: #2c3643;
+  --lime: #e2e76a;
+  --lime-soft: #f5f5c4;
   --canvas: #f7f6f2;
   --backdrop: #d0d1ca;
   --track: #ecebe6;
-  --fat: #c2c2bb;
+  --green: #004b46;
+  --sky: #b7d8ec;
+  --pink: #f7ced8;
+  --control: #c2c2bb;
   --kakao: #fee500;
   --kakao-foreground: #191919;
 
@@ -66,7 +69,7 @@ body,
 }
 
 @theme inline {
-  --font-sans: "Noto Sans KR Variable", "Apple SD Gothic Neo", sans-serif;
+  --font-sans: "Pretendard Variable", "Apple SD Gothic Neo", sans-serif;
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-ink-track: var(--ink-track);
@@ -75,7 +78,10 @@ body,
   --color-canvas: var(--canvas);
   --color-backdrop: var(--backdrop);
   --color-track: var(--track);
-  --color-fat: var(--fat);
+  --color-green: var(--green);
+  --color-sky: var(--sky);
+  --color-pink: var(--pink);
+  --color-control: var(--control);
   --color-kakao: var(--kakao);
   --color-kakao-foreground: var(--kakao-foreground);
   --radius-sm: calc(var(--radius) - 4px);
@@ -115,6 +121,11 @@ body,
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+
+/* 아래쪽이 톱니 모양인 주문서 */
+@utility receipt-edge {
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+}
 
 @layer base {
   * {
