@@ -9,27 +9,10 @@ export interface UserProfile {
   activityLevel: ActivityLevel;
 }
 
-export interface NutritionGoals {
-  calories: number;
-  protein: number;
-  carbs: number;
-  fat: number;
-  fiber: number;
-}
-
-export interface NutritionProgress {
-  current: NutritionGoals;
-  goals: NutritionGoals;
-  percentages: {
-    calories: number;
-    protein: number;
-    carbs: number;
-    fat: number;
-    fiber: number;
-  };
-}
-
-export interface MealPlan {
-  mealsPerDay: 2 | 3;
-  perMealGoals: NutritionGoals;
+/** 칼로리(kcal)와 탄단지(g) */
+export interface Macros {
+  readonly calories: number;
+  readonly carbs: number;
+  readonly protein: number;
+  readonly fat: number;
 }

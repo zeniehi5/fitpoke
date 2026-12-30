@@ -1,4 +1,4 @@
-import storePhoto from "@/assets/images/store.jpg";
+import storePhoto from "@/assets/images/store.webp";
 
 /**
  * 매장 정보. 링크가 null 이면 버튼이 비활성으로 보인다.
@@ -13,8 +13,6 @@ interface StoreConfig {
   readonly links: {
     readonly naverMap: string | null;
     readonly googleMap: string | null;
-    readonly delivery: string | null;
-    readonly naverPickup: string | null;
     readonly instagram: string | null;
   };
 }
@@ -27,8 +25,6 @@ export const STORE: StoreConfig = {
   links: {
     naverMap: "https://map.naver.com/p/entry/place/2008215096",
     googleMap: "https://www.google.com/maps?cid=7641277918001244894",
-    delivery: null,
-    naverPickup: null,
     instagram: "https://www.instagram.com/fitpoke_official",
   },
 };

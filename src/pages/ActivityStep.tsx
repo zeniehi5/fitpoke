@@ -46,7 +46,7 @@ export default function ActivityStep() {
             navigate("/calculating");
           }}
         >
-          내 영양 설계 보기
+          내 한 끼 목표 보기
         </Button>
       </BottomBar>
     </StepLayout>

@@ -1,5 +1,11 @@
-import { GOAL_PROFILES, MEALS_PER_DAY } from "@/config/nutrition";
-import type { NutritionGoals } from "@/types/nutrition";
+import {
+  BMI_BANDS,
+  FAT_RATIO,
+  GOAL_PROFILES,
+  MEALS_PER_DAY,
+  PROTEIN_BMI_CAP,
+} from "@/config/nutrition";
+import type { Macros } from "@/types/nutrition";
 
 export type Gender = "male" | "female";
 export type ActivityLevel = "sedentary" | "light" | "moderate" | "active" | "very-active";
@@ -60,36 +66,40 @@ export function calculateRecommendedCalories(bmr: number, activityLevel: Activit
   return Math.round(bmr * factor);
 }
 
-/**
- * 목표를 반영한 하루 목표 칼로리
- */
-export function calculateTargetCalories(maintenanceCalories: number, goal: Goal): number {
-  return Math.round(maintenanceCalories * GOAL_PROFILES[goal].calorieFactor);
+/** 반올림한 BMI가 속한 구간 */
+export function getBmiBand(bmi: number) {
+  return BMI_BANDS.find(({ below }) => bmi < below) ?? BMI_BANDS[BMI_BANDS.length - 1];
 }
 
 /**
- * 목표별 탄단지 비율에 따른 한 끼 영양 목표
+ * 목표와 BMI를 반영한 하루 목표 칼로리
  */
-export function calculateMealGoals(dailyCalories: number, goal: Goal): NutritionGoals {
-  const perMealCalories = Math.round(dailyCalories / MEALS_PER_DAY);
-  const { macros } = GOAL_PROFILES[goal];
+export function calculateTargetCalories(
+  maintenanceCalories: number,
+  goal: Goal,
+  bmi: number
+): number {
+  return Math.round(maintenanceCalories * getBmiBand(bmi).calorieFactor[goal]);
+}
+
+/**
+ * 한 끼 영양 목표. 단백질은 체중, 지방은 칼로리 비율로 정하고 나머지를 탄수화물로 채운다.
+ */
+export function calculateMealGoals(
+  dailyCalories: number,
+  goal: Goal,
+  height: number,
+  weight: number
+): Macros {
+  const cappedWeight = Math.min(weight, PROTEIN_BMI_CAP * (height / 100) ** 2);
+  const protein = cappedWeight * GOAL_PROFILES[goal].proteinPerKg;
+  const fatCalories = dailyCalories * FAT_RATIO;
+  const carbs = Math.max((dailyCalories - fatCalories - protein * 4) / 4, 0);
 
   return {
-    calories: perMealCalories,
-    protein: Math.round((perMealCalories * macros.protein) / 4),
-    carbs: Math.round((perMealCalories * macros.carbs) / 4),
-    fat: Math.round((perMealCalories * macros.fat) / 9),
-    fiber: 10,
+    calories: Math.round(dailyCalories / MEALS_PER_DAY),
+    carbs: Math.round(carbs / MEALS_PER_DAY),
+    protein: Math.round(protein / MEALS_PER_DAY),
+    fat: Math.round(fatCalories / 9 / MEALS_PER_DAY),
   };
-}
-
-/**
- * BMI 상태 (대한비만학회 기준)
- */
-export function getBmiStatus(bmi: number): string {
-  if (bmi < 18.5) return "저체중";
-  if (bmi < 23) return "정상";
-  if (bmi < 25) return "과체중";
-  if (bmi < 30) return "비만";
-  return "고도비만";
 }

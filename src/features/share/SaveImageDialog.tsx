@@ -47,7 +47,7 @@ export function SaveImageDialog({ file, onClose }: SaveImageDialogProps) {
         {src && (
           <img
             src={src}
-            alt="내 결과 카드"
+            alt="나만의 포케 카드"
             className="max-h-[55dvh] rounded-xl border [-webkit-touch-callout:default]"
           />
         )}

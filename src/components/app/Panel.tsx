@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 const TONES = {
   white: "border bg-card",
   ink: "bg-ink text-white",
+  green: "bg-green text-white",
   lime: "border border-lime bg-lime-soft",
 } as const;
 

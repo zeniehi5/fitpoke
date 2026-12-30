@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { externalLinkProps } from "@/lib/externalLink";
 import { cn } from "@/lib/utils";
 
 const TONES = {
@@ -64,12 +65,7 @@ export function PillLink({ href, children }: PillLinkProps) {
     );
   }
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(ACTION, TONES.neutral)}
-    >
+    <a {...externalLinkProps(href)} className={cn(ACTION, TONES.neutral)}>
       {children}
     </a>
   );

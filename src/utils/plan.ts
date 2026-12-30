@@ -1,4 +1,4 @@
-import type { NutritionGoals, UserProfile } from "@/types/nutrition";
+import type { Macros, UserProfile } from "@/types/nutrition";
 import {
   calculateBMI,
   calculateBMR,
@@ -12,20 +12,21 @@ export interface NutritionPlan {
   readonly bmr: number;
   readonly maintenanceCalories: number;
   readonly dailyCalories: number;
-  readonly meal: NutritionGoals;
+  readonly meal: Macros;
 }
 
 export function createPlan(profile: UserProfile): NutritionPlan {
   const { gender, height, weight, age, activityLevel, goal } = profile;
+  const bmi = calculateBMI(height, weight);
   const bmr = calculateBMR(gender, height, weight, age);
   const maintenanceCalories = calculateRecommendedCalories(bmr, activityLevel);
-  const dailyCalories = calculateTargetCalories(maintenanceCalories, goal);
+  const dailyCalories = calculateTargetCalories(maintenanceCalories, goal, bmi);
 
   return {
-    bmi: calculateBMI(height, weight),
+    bmi,
     bmr,
     maintenanceCalories,
     dailyCalories,
-    meal: calculateMealGoals(dailyCalories, goal),
+    meal: calculateMealGoals(dailyCalories, goal, height, weight),
   };
 }

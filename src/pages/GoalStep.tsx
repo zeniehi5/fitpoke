@@ -22,7 +22,7 @@ export default function GoalStep() {
     <StepLayout
       step={1}
       title="어떤 목표를 갖고 계세요?"
-      description="목표에 따라 칼로리와 탄단지 비율이 달라져요"
+      description="목표에 맞춰 한 끼 칼로리를 계산해요"
       onBack={() => navigate("/")}
     >
       <ChoiceGroup
