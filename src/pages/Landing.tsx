@@ -42,7 +42,7 @@ export default function Landing() {
         <h1 className="relative text-center text-[17px] font-medium">
           내 목표에 맞춘 포케 한 그릇
         </h1>
-        <Button asChild size="cta" className="bg-lime text-ink hover:bg-lime/90">
+        <Button asChild size="cta" className="h-14 bg-lime text-ink hover:bg-lime/90">
           <Link to="/start/goal">내 포케 만들기</Link>
         </Button>
       </div>

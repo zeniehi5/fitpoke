@@ -20,7 +20,7 @@ export default function Result({ profile }: { readonly profile: UserProfile }) {
 
   return (
     <Screen>
-      <header className="flex items-center justify-between px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-2">
+      <header className="flex items-center justify-between px-5 pt-[max(1.75rem,env(safe-area-inset-top))] pb-3">
         <h1 className="text-lg font-bold">내 한 끼 목표</h1>
         <button
           type="button"
@@ -30,7 +30,7 @@ export default function Result({ profile }: { readonly profile: UserProfile }) {
           공유 <ArrowUpRight className="size-4" aria-hidden />
         </button>
       </header>
-      <div className="flex flex-col gap-3 px-5 pt-1 pb-4">
+      <div className="flex flex-col gap-4 px-5 pt-1 pb-4">
         <Panel tone="ink" className="gap-3 px-6 py-5">
           <div className="flex flex-col">
             <Pill tone="lime">{GOAL_PROFILES[profile.goal].label}</Pill>
@@ -115,15 +115,12 @@ export default function Result({ profile }: { readonly profile: UserProfile }) {
         </details>
       </div>
       <BottomBar>
+        <Button asChild size="cta" variant="outline" className="w-auto shrink-0 text-sm">
+          <Link to="/store">매장 안내</Link>
+        </Button>
         <Button asChild size="cta">
           <Link to="/build">포케 직접 만들기</Link>
         </Button>
-        <Link
-          to="/store"
-          className="flex min-h-11 items-center text-sm font-medium text-muted-foreground underline underline-offset-4"
-        >
-          매장 안내
-        </Link>
       </BottomBar>
     </Screen>
   );

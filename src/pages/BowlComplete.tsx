@@ -57,15 +57,17 @@ export default function BowlComplete() {
         </div>
       </div>
       <BottomBar className="bg-green">
-        <Button asChild size="cta" className="bg-lime text-ink hover:bg-lime/90">
-          <Link to="/card">나만의 포케 카드 만들기</Link>
-        </Button>
-        <Link
-          to="/build"
-          className="flex min-h-11 items-center text-sm font-medium text-white/80 underline underline-offset-4"
+        <Button
+          asChild
+          size="cta"
+          variant="outline"
+          className="w-auto shrink-0 border-white/40 bg-transparent text-sm text-white hover:bg-white/10 hover:text-white"
         >
-          다시 고르기
-        </Link>
+          <Link to="/build">다시 고르기</Link>
+        </Button>
+        <Button asChild size="cta" className="bg-lime text-ink hover:bg-lime/90">
+          <Link to="/card">포케 카드 만들기</Link>
+        </Button>
       </BottomBar>
     </Screen>
   );
