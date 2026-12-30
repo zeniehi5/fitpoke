@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
+/* 밝은 화면만 있으므로 기기의 다크 모드를 따라가지 않게 한다. */
+@custom-variant dark (&:is(.dark *));
+
 html,
 body,
 #root {

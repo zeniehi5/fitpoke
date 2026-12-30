@@ -55,12 +55,12 @@ interface BottomBarProps {
   readonly className?: string;
 }
 
-/** 화면 아래 버튼 영역 */
+/** 화면 아래 버튼 영역. 보조 버튼은 주 버튼 왼쪽에 나란히 두어 높이를 한 줄로 유지한다. */
 export function BottomBar({ children, sticky = true, className }: BottomBarProps) {
   return (
     <div
       className={cn(
-        "mt-auto flex flex-col items-center gap-2.5 bg-canvas px-5 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))]",
+        "mt-auto flex items-center gap-2 bg-canvas px-5 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]",
         sticky && "sticky bottom-0 z-10",
         className
       )}

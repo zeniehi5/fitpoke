@@ -34,7 +34,7 @@ interface StepInfo {
 export const REQUIRED_STEPS: readonly StepInfo[] = [
   { key: "poke", title: "포케", hint: "1개", single: true, items: POKES },
   { key: "base", title: "베이스", hint: "1개", single: true, items: BASES },
-  { key: "sauce", title: "소스", hint: "1개 이상", single: false, items: SAUCES },
+  { key: "sauce", title: "소스", hint: "1개 · 추가는 맨 아래에서", single: true, items: SAUCES },
 ];
 
 export const TOPPING_STEP: StepInfo = {

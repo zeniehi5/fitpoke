@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { BackHeader, BottomBar, Screen } from "@/components/app/Screen";
 import { Button } from "@/components/ui/button";
 import { pokePhoto } from "@/data/pokePhotos";
@@ -60,7 +60,7 @@ export default function CardPage() {
           <img
             src={card.url}
             alt={`${content.name} 카드`}
-            className="max-h-[62dvh] rounded-2xl shadow-[0_18px_40px_-12px_rgb(15_24_34/0.45)] motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-90 motion-safe:slide-in-from-bottom-8 motion-safe:duration-500"
+            className="max-h-[66dvh] rounded-2xl shadow-[0_18px_40px_-12px_rgb(15_24_34/0.45)] motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-90 motion-safe:slide-in-from-bottom-8 motion-safe:duration-500"
           />
         ) : (
           <p role="status" className="text-sm text-muted-foreground">
@@ -71,6 +71,9 @@ export default function CardPage() {
         )}
       </div>
       <BottomBar>
+        <Button asChild size="cta" variant="outline" className="w-auto shrink-0 text-sm">
+          <Link to="/">처음으로</Link>
+        </Button>
         <Button
           size="cta"
           disabled={card.status !== "ready"}
